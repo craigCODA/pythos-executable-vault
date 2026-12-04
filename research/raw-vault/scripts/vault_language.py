@@ -104,10 +104,18 @@ def translate(a, p, _context):
 
 
 def classify(a, p):
+    compiled_patterns = p.get("compiled_patterns")
+    if compiled_patterns is not None:
+        utterance = a["utterance"].strip().rstrip(".!?")
+        for rule, pattern in compiled_patterns:
+            match = pattern.fullmatch(utterance)
+            if match:
+                return rule["route"], match.groupdict().get("subject", a["utterance"])
+        return None, None
     for rule in p["patterns"]:
         match = re.fullmatch(rule["pattern"], a["utterance"].strip().rstrip(".!?"), re.I)
         if match:
-            return rule["route"], match.group("subject")
+            return rule["route"], match.groupdict().get("subject", a["utterance"])
     return None, None
 
 

@@ -1,0 +1,37 @@
+{
+  "format": "raw-vault-state-replay-golden/1",
+  "provenance": "Captured once from the repository's deterministic conversation engine for the frozen synthetic transcript; benchmark runs compare against this file and never regenerate it.",
+  "replies": [
+    "Let's take up system reliability. What is the question or tension at the center of it for you?",
+    "That points to something you care about. What outcome would count as progress, and what constraint matters most?",
+    "Evidence view on system reliability. So far you've said: I need a clear decision. What do we know, what source supports it, and what remains uncertain? Share the evidence and I'll keep each claim tied to it.",
+    "Assumptions view on system reliability. So far you've said: I need a clear decision. Which beliefs is this relying on? We can separate what is stated, what is observed, and what is still untested.",
+    "Which idea do you mean? If it's “I need a clear decision”, say so and I'll lay it out with you.",
+    "Let's take up memory. (leaving system reliability for now) For reference, my local definition of memory: A memory is a note deliberately saved for later conversation. In this system, the user chooses what is stored and can inspect or delete it. What is the question or tension at the center of it for you?",
+    "Being stuck on memory usually means one piece is missing: information, a rule for choosing, or a decision someone has to make. Which of those is closest?",
+    "Evidence view on memory. So far you've said: I am unsure about the trade-off. What do we know, what source supports it, and what remains uncertain? Share the evidence and I'll keep each claim tied to it.",
+    "Assumptions view on memory. So far you've said: I am unsure about the trade-off. Which beliefs is this relying on? We can separate what is stated, what is observed, and what is still untested.",
+    "I recognize this as a question, but don't have enough grounded information to answer it: “How should I test it”. What facts or constraints should I use?",
+    "Let's take up system reliability. (leaving memory for now) What is the question or tension at the center of it for you?",
+    "That points to something you care about. What outcome would count as progress, and what constraint matters most?",
+    "Evidence view on system reliability. So far you've said: I need a clear decision. What do we know, what source supports it, and what remains uncertain? Share the evidence and I'll keep each claim tied to it.",
+    "Assumptions view on system reliability. So far you've said: I need a clear decision. Which beliefs is this relying on? We can separate what is stated, what is observed, and what is still untested.",
+    "Which idea do you mean? If it's “I need a clear decision”, say so and I'll lay it out with you.",
+    "Let's take up memory. (leaving system reliability for now) For reference, my local definition of memory: A memory is a note deliberately saved for later conversation. In this system, the user chooses what is stored and can inspect or delete it. What is the question or tension at the center of it for you?",
+    "Being stuck on memory usually means one piece is missing: information, a rule for choosing, or a decision someone has to make. Which of those is closest?",
+    "Evidence view on memory. So far you've said: I am unsure about the trade-off. What do we know, what source supports it, and what remains uncertain? Share the evidence and I'll keep each claim tied to it.",
+    "Assumptions view on memory. So far you've said: I am unsure about the trade-off. Which beliefs is this relying on? We can separate what is stated, what is observed, and what is still untested.",
+    "I recognize this as a question, but don't have enough grounded information to answer it: “How should I test it”. What facts or constraints should I use?"
+  ],
+  "state": [
+    "memory",
+    ["system reliability", "memory", "system reliability", "memory"],
+    ["I am unsure about the trade-off."],
+    ["I need a clear decision.", "I am unsure about the trade-off.", "I need a clear decision.", "I am unsure about the trade-off."],
+    ["evidence", "assumptions"],
+    "needs_facts",
+    "I recognize this as a question, but don't have enough grounded information to answer it: “How should I test it”. What facts or constraints should I use?",
+    "How should I test it?",
+    0
+  ]
+}

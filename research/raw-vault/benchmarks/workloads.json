@@ -1,0 +1,131 @@
+{
+  "format": "raw-vault-benchmark-workloads/1",
+  "method_note": "Frozen correctness fixtures derived from the repository's existing common-sense definitions/tests plus a fixed synthetic 20-turn transcript for controlled state-replay stress. Repetition is for timing only; results do not represent production user traffic.",
+  "rule_scenarios": [
+    {
+      "id": "rain_makes_walking_path_slippery",
+      "observed": [["raining_at", "park"], ["located_at", "path", "park"], ["outdoor_surface", "path"], ["walking_surface", "path"]],
+      "c": ["slippery", "path"],
+      "status": "expected",
+      "expected_facts": [["wet", "path"], ["slippery", "path"]]
+    },
+    {
+      "id": "cover_blocks_wetting",
+      "observed": [["raining_at", "park"], ["located_at", "path", "park"], ["outdoor_surface", "path"], ["walking_surface", "path"], ["covered", "path"]],
+      "c": ["slippery", "path"],
+      "status": "unknown",
+      "expected_facts": []
+    },
+    {
+      "id": "contents_inherit_container_location",
+      "observed": [["inside", "tool", "box"], ["located_at", "box", "garage"]],
+      "c": ["located_at", "tool", "garage"],
+      "status": "expected",
+      "expected_facts": [["located_at", "tool", "garage"]]
+    },
+    {
+      "id": "held_object_inherits_holder_location",
+      "observed": [["holding", "craig", "phone"], ["located_at", "craig", "office"]],
+      "c": ["located_at", "phone", "office"],
+      "status": "expected",
+      "expected_facts": [["located_at", "phone", "office"]]
+    },
+    {
+      "id": "unsupported_object_falls",
+      "observed": [["dropped", "parcel"], ["under_gravity", "parcel"]],
+      "c": ["falls", "parcel"],
+      "status": "expected",
+      "expected_facts": [["falls", "parcel"]]
+    },
+    {
+      "id": "unplugged_mains_device_loses_power",
+      "observed": [["unplugged", "kettle"], ["uses_mains_power", "kettle"]],
+      "c": ["powered_off", "kettle"],
+      "status": "expected",
+      "expected_facts": [["powered_off", "kettle"]]
+    },
+    {
+      "id": "working_lamp_lights_room",
+      "observed": [["switched_on", "lamp"], ["working_light", "lamp"], ["power_available", "lamp"], ["located_at", "lamp", "study"]],
+      "c": ["lit", "study"],
+      "status": "expected",
+      "expected_facts": [["lit", "study"]]
+    },
+    {
+      "id": "borrowed_item_expected_back",
+      "observed": [["borrowed", "lee", "book", "sam"]],
+      "c": ["expected_return", "lee", "book", "sam"],
+      "status": "expected",
+      "expected_facts": [["expected_return", "lee", "book", "sam"]]
+    },
+    {
+      "id": "closed_route_needs_alternative",
+      "observed": [["trying_to_reach", "lee", "station"], ["route_to", "bridge", "station"], ["closed", "bridge"]],
+      "c": ["needs_alternative_route", "lee", "station"],
+      "status": "expected",
+      "expected_facts": [["needs_alternative_route", "lee", "station"]]
+    },
+    {
+      "id": "overflow_uses_exact_numeric_check",
+      "observed": [["pouring", "water", "cup"], ["amount", "water", "300", "ml"], ["remaining_capacity", "cup", "250", "ml"]],
+      "c": ["overflows", "cup"],
+      "status": "expected",
+      "expected_facts": [["overflows", "cup"]]
+    },
+    {
+      "id": "unit_mismatch_does_not_infer_overflow",
+      "observed": [["pouring", "water", "cup"], ["amount", "water", "300", "ml"], ["remaining_capacity", "cup", "250", "oz"]],
+      "c": ["overflows", "cup"],
+      "status": "unknown",
+      "expected_facts": []
+    },
+    {
+      "id": "local_definition_resolves_label",
+      "observed": [["defined_as", "vault", "local symbolic system"]],
+      "c": ["refers_to", "vault", "local symbolic system"],
+      "status": "expected",
+      "expected_facts": [["refers_to", "vault", "local symbolic system"]]
+    }
+  ],
+  "condition": {
+    "all": [
+      {"path": "state.enabled", "value": true},
+      {"any": [
+        {"path": "state.mode", "value": "safe"},
+        {"path": "state.mode", "value": "review"}
+      ]},
+      {"not": {"path": "event.stop", "value": true}},
+      {"path": "state.load", "op": "le", "value": {"$": "state.limit"}, "numeric": true}
+    ]
+  },
+  "condition_cases": [
+    {"id": "valid_safe_with_capacity", "scope": {"state": {"enabled": true, "mode": "safe", "load": "2.5", "limit": "3"}, "event": {"stop": false}}, "expected": true},
+    {"id": "valid_review_exact_capacity", "scope": {"state": {"enabled": true, "mode": "review", "load": "3", "limit": "3"}, "event": {"stop": false}}, "expected": true},
+    {"id": "stop_event", "scope": {"state": {"enabled": true, "mode": "safe", "load": "2", "limit": "3"}, "event": {"stop": true}}, "expected": false},
+    {"id": "unknown_mode", "scope": {"state": {"enabled": true, "mode": "unsafe", "load": "2", "limit": "3"}, "event": {"stop": false}}, "expected": false},
+    {"id": "over_capacity", "scope": {"state": {"enabled": true, "mode": "safe", "load": "3.01", "limit": "3"}, "event": {"stop": false}}, "expected": false},
+    {"id": "missing_required_field", "scope": {"state": {"mode": "safe", "load": "2", "limit": "3"}, "event": {"stop": false}}, "expected": false}
+  ],
+  "conversation_prompts": [
+    "Let's talk about system reliability.",
+    "I need a clear decision.",
+    "Tell me more.",
+    "Tell me more.",
+    "What do you think about this idea?",
+    "Let's talk about memory.",
+    "I am unsure about the trade-off.",
+    "Tell me more.",
+    "Tell me more.",
+    "How should I test it?",
+    "Let's talk about system reliability.",
+    "I need a clear decision.",
+    "Tell me more.",
+    "Tell me more.",
+    "What do you think about this idea?",
+    "Let's talk about memory.",
+    "I am unsure about the trade-off.",
+    "Tell me more.",
+    "Tell me more.",
+    "How should I test it?"
+  ]
+}

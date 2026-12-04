@@ -1,0 +1,268 @@
+{
+  "format": "raw-vault-conversation/1",
+  "patterns": [
+    {
+      "route": "greeting",
+      "pattern": "(?:hi|hello|hey|good morning|good afternoon|good evening|howdy)(?: there)?[!.]*"
+    },
+    {
+      "route": "identity",
+      "pattern": "(?:who are you|what are you|what is your name|what\\'s your name|your name|tell me about yourself|describe yourself)\\??"
+    },
+    {
+      "route": "self_checkin",
+      "pattern": "(?:how are you|how do you feel|what\\'s on your mind|what is on your mind|are you okay|are you happy)\\??"
+    },
+    {
+      "route": "capabilities",
+      "pattern": "(?:what can you do|how can you help|what are your abilities|what can we do)\\??"
+    },
+    {
+      "route": "recap",
+      "pattern": "(?:recap|summarize (?:this|our) conversation|where are we(?: on this)?)\\??"
+    },
+    {
+      "route": "history_recall",
+      "pattern": "(?:what did i say about|what have we said about|what have we discussed about|what did we discuss about)\\s+(?P<subject>.+)\\??"
+    },
+    {
+      "route": "context_recall",
+      "pattern": "(?:what did i just say|what was my last message|what did i say)\\??"
+    },
+    {
+      "route": "memory_recall_all",
+      "pattern": "(?:what do you remember|list (?:my )?memories|show (?:my )?memories|what have you saved)\\??"
+    },
+    {
+      "route": "memory_recall",
+      "pattern": "(?:what do you remember about|what did i ask you to remember about|tell me what you remember about|do you remember)\\s+(?P<subject>.+)\\??"
+    },
+    {
+      "route": "memory_forget_all",
+      "pattern": "(?:forget everything|forget all(?: my)?(?: memories| notes)?|delete all(?: my)?(?: memories| notes)?)\\.?"
+    },
+    {
+      "route": "memory_forget",
+      "pattern": "(?:please )?(?:forget|remove|delete)\\s+(?P<subject>.+)\\.?"
+    },
+    {
+      "route": "memory_save",
+      "pattern": "(?:please )?(?:remember|save|store|keep in mind)(?: that)?\\s+(?P<subject>.+)"
+    },
+    {
+      "route": "profile_statement",
+      "pattern": "(?P<subject>(?:my name is|i prefer|i like|i work as|i work on|i live in)\\s+.+)"
+    },
+    {
+      "route": "calculation",
+      "pattern": "(?:calculate|compute|what is|what\\'s|can you calculate|can you explain)\\s+(?P<subject>[0-9 .()+*/^\\-]+)[?]?"
+    },
+    {
+      "route": "calculation_words",
+      "pattern": "(?:calculate|compute|what is|what\\'s|can you calculate|can you explain)\\s+(?=[^?]*(?:\\bplus\\b|\\bminus\\b|\\btimes\\b|\\bdivided by\\b|\\bover\\b|\\bmultiplied by\\b|\\bsquared\\b|\\bcubed\\b|\\bto the power of\\b))(?P<subject>[^?]+)\\??"
+    },
+    {
+      "route": "calculation_words",
+      "pattern": "(?:calculate|compute|work out|evaluate)\\s+(?P<subject>.+)"
+    },
+    {
+      "route": "joke",
+      "pattern": "(?:tell me (?:a )?joke|make me laugh|do you know a joke)\\??"
+    },
+    {
+      "route": "emotion",
+      "pattern": "(?:i am|i\\'m|i feel)\\s+(?P<subject>.+)"
+    },
+    {
+      "route": "opinion",
+      "pattern": "(?:what do you think about|what is your opinion of|how do you feel about)\\s+(?P<subject>.+)\\??"
+    },
+    {
+      "route": "topic",
+      "pattern": "(?:let\\'s talk about|can we talk about|i want to discuss|let us discuss)\\s+(?P<subject>.+)"
+    },
+    {
+      "route": "lens",
+      "pattern": "(?:(?:look at|consider|explore|focus on)\\s+)?(?P<subject>evidence|the evidence|assumptions?|trade[- ]offs?|implications?|values?|next steps?|risks?|benefits?)(?: view)?\\??"
+    },
+    {
+      "route": "continue",
+      "pattern": "(?:tell me more|go on|continue|and then|what next|next lens|another lens|keep going)\\??"
+    },
+    {
+      "route": "again",
+      "pattern": "(?:again|another one|do that again|one more)\\??"
+    },
+    {
+      "route": "why_bare",
+      "pattern": "why\\??"
+    },
+    {
+      "route": "why",
+      "pattern": "why\\s+(?P<subject>.+)\\??"
+    },
+    {
+      "route": "definition",
+      "pattern": "(?:what is|what are|define|explain|tell me about|can you explain)\\s+(?P<subject>.+)\\??"
+    },
+    {
+      "route": "question",
+      "pattern": "(?P<subject>(?:who|when|where|which|whose|how|can|could|would|is|are|do|does|did|will|should)\\b.+)\\??"
+    },
+    {
+      "route": "farewell",
+      "pattern": "(?:bye|goodbye|see you|talk later|good night)\\.?"
+    },
+    {
+      "route": "thanks",
+      "pattern": "(?:thanks|thank you|much appreciated)[!.]*"
+    },
+    {
+      "route": "statement",
+      "pattern": ".+"
+    }
+  ],
+  "knowledge": {
+    "raw vault": "Raw Vault is a local Python project built around explicit data files, declarative rules, and executable operations. Its answers are bounded by the information and procedures supplied to it.",
+    "native vault": "The Native Vault v4 prototype explores interaction-learned procedures, evidence-tested bindings, and cost-accounted experiments. Its current demo still uses a small hand-picked experiment set, so it is not an open-ended learner.",
+    "evidence": "Evidence is information with a stated source and basis. A claim can be user-stated, observed, or independently checked; those categories should not be silently conflated.",
+    "memory": "A memory is a note deliberately saved for later conversation. In this system, the user chooses what is stored and can inspect or delete it.",
+    "conversation": "Conversation is a sequence of turns in which meaning is built over time. This system tracks explicit turns and memories and uses declared patterns to decide how to respond.",
+    "this system": "This is an offline, deterministic conversation program. It uses declared language patterns, explicit memory, evidence rules, and safe arithmetic. It does not use a language model or network service."
+  },
+  "templates": {
+    "greeting": [
+      "Hello. What would you like to think through?",
+      "Hi. What's on your mind?",
+      "Hello. We can start wherever you like."
+    ],
+    "thanks": [
+      "You're welcome. What would you like to do next?"
+    ],
+    "farewell": [
+      "Goodbye. The conversation and approved memories are saved locally."
+    ],
+    "jokes": [
+      "A byte walks into a bar. The bartender asks, 'Are you a bit short?'",
+      "I tried to organize a hide-and-seek tournament. Good players are hard to find."
+    ]
+  },
+  "lens_order": [
+    "evidence",
+    "assumptions",
+    "tradeoffs",
+    "implications",
+    "values",
+    "next_steps"
+  ],
+  "lenses": {
+    "evidence": {
+      "label": "Evidence",
+      "words": [
+        "evidence",
+        "the evidence"
+      ],
+      "body": "What do we know, what source supports it, and what remains uncertain? Share the evidence and I'll keep each claim tied to it."
+    },
+    "assumptions": {
+      "label": "Assumptions",
+      "words": [
+        "assumptions",
+        "assumption"
+      ],
+      "body": "Which beliefs is this relying on? We can separate what is stated, what is observed, and what is still untested."
+    },
+    "tradeoffs": {
+      "label": "Trade-offs",
+      "words": [
+        "trade-offs",
+        "trade off",
+        "trade offs",
+        "risk",
+        "risks",
+        "benefit",
+        "benefits"
+      ],
+      "body": "What might be gained, what might be lost, and for whom? The answer depends on facts and priorities you supply."
+    },
+    "implications": {
+      "label": "Implications",
+      "words": [
+        "implications",
+        "implication"
+      ],
+      "body": "If this is true or if you choose it, what follows? Let's distinguish direct consequences from forecasts that still need evidence."
+    },
+    "values": {
+      "label": "Values",
+      "words": [
+        "values",
+        "value"
+      ],
+      "body": "What matters most in this situation, and whose values should count? Name the criteria that would make an option acceptable."
+    },
+    "next_steps": {
+      "label": "Next steps",
+      "words": [
+        "next steps",
+        "next step",
+        "actions",
+        "action"
+      ],
+      "body": "What is one concrete next step, preferably reversible? What would you observe to tell whether it helped?"
+    }
+  },
+  "reflection_default": [
+    "I hear you. What feels central about that? We can look at {menu}.",
+    "What would you most like to understand or decide about {topic}? We can take it one piece at a time.",
+    "I can work with what you've said so far. Which part should we test first: the facts, the assumptions, or the possible next step?"
+  ],
+  "reflections": [
+    {
+      "cues": [
+        "because",
+        "but",
+        "however",
+        "although"
+      ],
+      "phrases": [
+        "the reason is",
+        "on the other hand"
+      ],
+      "replies": [
+        "That gives us a reason and a possible tension. What evidence supports the reason, and what would count against it?"
+      ]
+    },
+    {
+      "cues": [
+        "maybe",
+        "perhaps",
+        "possibly",
+        "unsure"
+      ],
+      "phrases": [
+        "i am not sure",
+        "i don't know"
+      ],
+      "replies": [
+        "It sounds unresolved, and I won't turn a possibility into a fact. What would help distinguish the options?"
+      ]
+    },
+    {
+      "cues": [
+        "goal",
+        "want",
+        "need",
+        "hope"
+      ],
+      "phrases": [
+        "what i want",
+        "my goal is"
+      ],
+      "replies": [
+        "That points to something you care about. What outcome would count as progress, and what constraint matters most?"
+      ]
+    }
+  ],
+  "faq": {}
+}
