@@ -1,6 +1,14 @@
 {
   "format": "raw-vault-conversation/1",
+  "communicated_time_premises": [
+    ["message_time", "$revision", "$pickup", "$speaker", "$recipient", "$time"],
+    ["delivery_receipt", "$receipt", "$revision", "$recipient"]
+  ],
   "patterns": [
+    {
+      "route": "communicated_time",
+      "pattern": "what (?:pickup )?time did we tell them\\??"
+    },
     {
       "route": "greeting",
       "pattern": "(?:hi|hello|hey|good morning|good afternoon|good evening|howdy)(?: there)?[!.]*"

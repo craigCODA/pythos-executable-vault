@@ -1,0 +1,1262 @@
+[
+  {
+    "area": "Grounding what was perceived",
+    "families": [
+      {
+        "family": "Observation",
+        "behaviors": [
+          "Identify source",
+          "record observation time",
+          "align clocks",
+          "bind measurement to object",
+          "retain raw signal",
+          "attach error bounds",
+          "flag missing samples",
+          "mark stale input"
+        ]
+      },
+      {
+        "family": "Visual scenes",
+        "behaviors": [
+          "Segment an image",
+          "count visible objects",
+          "recognize partial occlusion",
+          "track an object between frames",
+          "estimate pose",
+          "read a label",
+          "detect motion onset",
+          "identify a reflection"
+        ]
+      },
+      {
+        "family": "Sound",
+        "behaviors": [
+          "Separate overlapping speakers",
+          "recognize a speaker change",
+          "locate a sound source",
+          "track emphasis",
+          "interpret an alarm pattern",
+          "identify background noise",
+          "detect interrupted speech",
+          "align voice with visible motion"
+        ]
+      },
+      {
+        "family": "Situated reference",
+        "behaviors": [
+          "Follow a pointing gesture",
+          "bind a selection to an object revision",
+          "locate “here” from viewpoint",
+          "connect a diagram symbol to equipment",
+          "ground “this big” from a gesture",
+          "match an annotation to a region",
+          "track a moved item across views",
+          "resolve a description against a scene"
+        ]
+      },
+      {
+        "family": "Combining channels",
+        "behaviors": [
+          "Merge repeated samples",
+          "downweight an unreliable instrument",
+          "handle different sampling rates",
+          "recognize a simulated feed",
+          "estimate sensor coverage",
+          "retain conflicting readings",
+          "seek an informative viewing angle",
+          "recognize replayed footage"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Recovering the intended form",
+    "families": [
+      {
+        "family": "Typing noise",
+        "behaviors": [
+          "Repair transposition",
+          "restore a missing letter",
+          "collapse a repeated key",
+          "repair a nearby-key substitution",
+          "restore missing spaces",
+          "rejoin a word split in error",
+          "restore a missing accent",
+          "recover from bad autocorrect"
+        ]
+      },
+      {
+        "family": "Speech and text noise",
+        "behaviors": [
+          "Choose among homophones",
+          "recover a phonetic spelling",
+          "handle accent variation",
+          "resolve speech segmentation",
+          "repair OCR lookalikes",
+          "use stress to disambiguate",
+          "recover clipped speech",
+          "normalize transliteration"
+        ]
+      },
+      {
+        "family": "Word formation",
+        "behaviors": [
+          "Identify inflection",
+          "recover a derived root",
+          "interpret a compound",
+          "resolve a phrasal verb",
+          "expand an acronym",
+          "interpret a unit abbreviation",
+          "recognize an unfamiliar affix",
+          "interpret a coined verb"
+        ]
+      },
+      {
+        "family": "Language variation",
+        "behaviors": [
+          "Track code switching",
+          "interpret dialect grammar",
+          "carry an idiom across languages",
+          "handle false friends",
+          "retain honorific meaning",
+          "normalize locale-specific numbers",
+          "recognize inflected names",
+          "follow mixed writing directions"
+        ]
+      },
+      {
+        "family": "Repair decisions",
+        "behaviors": [
+          "Rank spellings by meaning",
+          "preserve identifiers verbatim",
+          "use sentence constraints",
+          "mark corrected spans",
+          "adopt a local nickname",
+          "keep plausible alternatives",
+          "revise a previous correction",
+          "ask about a decisive ambiguity"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Comprehending meaning",
+    "families": [
+      {
+        "family": "Event roles",
+        "behaviors": [
+          "Bind actor",
+          "bind affected object",
+          "bind recipient",
+          "bind instrument",
+          "bind origin",
+          "bind destination",
+          "bind beneficiary",
+          "bind the event inside a causative construction"
+        ]
+      },
+      {
+        "family": "Reference",
+        "behaviors": [
+          "Resolve a pronoun",
+          "recover an omitted subject",
+          "solve a nested description",
+          "test whether a reference is unique",
+          "track a plural referent",
+          "interpret a statement about each group member",
+          "bind a scoped alias",
+          "resolve “the former”"
+        ]
+      },
+      {
+        "family": "Scope",
+        "behaviors": [
+          "Place negation",
+          "order nested quantifiers",
+          "attach a relative clause",
+          "scope a conditional",
+          "interpret possibility or obligation",
+          "attach an exception",
+          "resolve the focus of “only”",
+          "interpret an embedded question"
+        ]
+      },
+      {
+        "family": "Meaning relations",
+        "behaviors": [
+          "Resolve word sense",
+          "recognize a paraphrase",
+          "derive an entailment",
+          "detect incompatible meanings",
+          "interpret graded comparison",
+          "read a directional relation",
+          "resolve an underspecified meaning",
+          "align categories at different levels of detail"
+        ]
+      },
+      {
+        "family": "Figurative meaning",
+        "behaviors": [
+          "Recognize an idiom",
+          "interpret a novel metaphor",
+          "resolve metonymy",
+          "read hyperbole",
+          "understand a euphemism",
+          "recover meaning from understatement",
+          "interpret an allusion",
+          "recognize a new use of a familiar construction"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Understanding intent and conversation",
+    "families": [
+      {
+        "family": "Speech acts",
+        "behaviors": [
+          "Identify a request",
+          "recognize an offer",
+          "recognize acceptance",
+          "recognize refusal",
+          "detect a warning",
+          "register a promise",
+          "recognize a proposal",
+          "register a withdrawal"
+        ]
+      },
+      {
+        "family": "Pragmatic inference",
+        "behaviors": [
+          "Infer an indirect request",
+          "infer an implied recommendation",
+          "recover an unstated condition",
+          "surface a presupposition",
+          "interpret a rhetorical question",
+          "recognize a polite softener",
+          "infer the intended audience",
+          "interpret strategic vagueness"
+        ]
+      },
+      {
+        "family": "Dialogue state",
+        "behaviors": [
+          "Track the question under discussion",
+          "keep open information slots",
+          "change focus",
+          "suspend a thread",
+          "resume a thread",
+          "repair a misunderstanding",
+          "retract a statement",
+          "apply a scoped correction"
+        ]
+      },
+      {
+        "family": "Common ground",
+        "behaviors": [
+          "Confirm receipt",
+          "confirm intended meaning",
+          "confirm agreement",
+          "record shared assumptions",
+          "track who heard a clarification",
+          "register a disputed definition",
+          "adopt a jointly established term",
+          "expire obsolete common ground"
+        ]
+      },
+      {
+        "family": "Request scope",
+        "behaviors": [
+          "Split a bundled request",
+          "order dependencies between requests",
+          "bind a deadline",
+          "retain a scope restriction",
+          "defer one part",
+          "recognize a feasibility question",
+          "record conditional authorization",
+          "route a choice to its decision maker"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Understanding objects, space, and matter",
+    "families": [
+      {
+        "family": "Identity",
+        "behaviors": [
+          "Preserve identity on rename",
+          "recognize a new instance of a type",
+          "merge duplicate references",
+          "track a replaced component",
+          "resolve two same-named objects",
+          "trace revision lineage",
+          "recognize a replica",
+          "identify a component by its role"
+        ]
+      },
+      {
+        "family": "Space",
+        "behaviors": [
+          "Calculate adjacency",
+          "translate orientation frames",
+          "infer containment",
+          "find connected regions",
+          "route through waypoints",
+          "check clearance",
+          "represent barriers",
+          "compute line of sight"
+        ]
+      },
+      {
+        "family": "Physical behavior",
+        "behaviors": [
+          "Predict sliding",
+          "infer support failure",
+          "estimate deformation",
+          "recognize fragility",
+          "predict a thermal transition",
+          "infer wetting",
+          "anticipate liquid flow",
+          "model a power interruption"
+        ]
+      },
+      {
+        "family": "Possible actions",
+        "behaviors": [
+          "Evaluate reach",
+          "test a fit under rotation",
+          "choose a grasp",
+          "check lifting load",
+          "evaluate stacking order",
+          "determine whether a lid can open",
+          "find a disassembly sequence",
+          "assess leverage"
+        ]
+      },
+      {
+        "family": "Everyday mechanisms",
+        "behaviors": [
+          "Estimate fill and leakage",
+          "infer ventilation",
+          "trace energy supply",
+          "predict wear",
+          "check fastener compatibility",
+          "reason about cooling",
+          "account for depletion",
+          "anticipate jamming"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Understanding time and processes",
+    "families": [
+      {
+        "family": "Intervals and calendars",
+        "behaviors": [
+          "Order partial dates",
+          "calculate durations",
+          "interpret calendar recurrence",
+          "resolve local time",
+          "apply working-day exceptions",
+          "find overlaps",
+          "handle boundary inclusion",
+          "interpret relative deadlines"
+        ]
+      },
+      {
+        "family": "Event reconstruction",
+        "behaviors": [
+          "Track event time and report time",
+          "reorder delayed observations",
+          "match duplicate reports",
+          "bound when an unseen event occurred",
+          "infer prerequisite order",
+          "recognize simultaneous events",
+          "locate a process stage",
+          "recover a timeline from records"
+        ]
+      },
+      {
+        "family": "Persistence and change",
+        "behaviors": [
+          "Carry forward stable facts",
+          "expire timed facts",
+          "handle delayed effects",
+          "estimate continuous change",
+          "detect an interrupted transition",
+          "identify transitions between states",
+          "trigger a rule at a threshold",
+          "identify an irreversible change"
+        ]
+      },
+      {
+        "family": "Action effects",
+        "behaviors": [
+          "Infer direct effects",
+          "anticipate downstream effects",
+          "check for interference",
+          "derive partial effects",
+          "model a canceled event",
+          "infer a residual effect",
+          "work out compensation",
+          "verify what an attempted action changed"
+        ]
+      },
+      {
+        "family": "System dynamics",
+        "behaviors": [
+          "Recognize reinforcing feedback",
+          "recognize balancing feedback",
+          "predict oscillation",
+          "check for settling",
+          "account for feedback delay",
+          "recognize saturation",
+          "identify hysteresis",
+          "reason about path dependence"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Understanding people and institutions",
+    "families": [
+      {
+        "family": "Perspectives",
+        "behaviors": [
+          "Track what somebody saw",
+          "track what they were told",
+          "track what they inferred",
+          "represent a false belief",
+          "track beliefs about another person’s beliefs",
+          "recognize a conflicting motive",
+          "infer a tentative goal",
+          "track which version somebody remembers"
+        ]
+      },
+      {
+        "family": "Norms",
+        "behaviors": [
+          "Infer an expected return",
+          "identify a local custom",
+          "handle an exception to etiquette",
+          "track reciprocation",
+          "recognize a role obligation",
+          "scope a confidence shared in private",
+          "recognize an exception by consent",
+          "adapt to a changed setting"
+        ]
+      },
+      {
+        "family": "Coordination",
+        "behaviors": [
+          "Track who owns a task",
+          "detect a missing handoff",
+          "schedule a shared asset",
+          "negotiate conflicting commitments",
+          "recognize when to escalate",
+          "discover who can help",
+          "establish joint completion",
+          "recover from a missed acknowledgment"
+        ]
+      },
+      {
+        "family": "Social cues",
+        "behaviors": [
+          "Hypothesize uncertainty from hesitation",
+          "infer possible discomfort from tone",
+          "recognize sincere reassurance",
+          "identify a face-saving reply",
+          "interpret an apology",
+          "detect playful teasing",
+          "recognize an attempt to save time",
+          "track competing interpretations of silence"
+        ]
+      },
+      {
+        "family": "Institutional rules",
+        "behaviors": [
+          "Trace delegated authority",
+          "recognize custodianship",
+          "handle a standing approval",
+          "apply an expiry",
+          "resolve which policy applies",
+          "recognize a revoked delegation",
+          "track a formal commitment",
+          "interpret a rule for the proper group"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Finding and revising valid understandings",
+    "families": [
+      {
+        "family": "Provenance",
+        "behaviors": [
+          "Trace a quote to its source",
+          "attribute a firsthand observation",
+          "follow a hearsay chain",
+          "detect repeated accounts from one source",
+          "preserve source revisions",
+          "record a measurement method",
+          "trace transformation history",
+          "preserve custody history"
+        ]
+      },
+      {
+        "family": "Evidence quality",
+        "behaviors": [
+          "Seek independent corroboration",
+          "identify contrary observations",
+          "align time and scope",
+          "flag an instrument fault",
+          "measure sampling coverage",
+          "recognize a stale source",
+          "check whether evidence transfers",
+          "identify a missing control"
+        ]
+      },
+      {
+        "family": "States of belief",
+        "behaviors": [
+          "Keep a candidate alive",
+          "accept a supported claim",
+          "carry an assumption that can be defeated",
+          "record a blocking fact",
+          "record an explicit counterclaim",
+          "mark a claim unresolved",
+          "scope a dispute",
+          "retire a superseded interpretation"
+        ]
+      },
+      {
+        "family": "Revision",
+        "behaviors": [
+          "Invalidate dependent claims",
+          "reinstate a defeated conclusion",
+          "preserve independent support",
+          "recompute affected outputs",
+          "retain a rejected derivation",
+          "repair an outdated premise",
+          "reconcile evidence across branches",
+          "replay with original evidence"
+        ]
+      },
+      {
+        "family": "Argument",
+        "behaviors": [
+          "Extract the claim",
+          "identify premises",
+          "test the warrant",
+          "locate backing evidence",
+          "match a rebuttal to its target",
+          "identify an unstated assumption",
+          "find a minimal inconsistent set",
+          "compare explanations by coverage"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Formal reasoning and working backward",
+    "families": [
+      {
+        "family": "Deduction",
+        "behaviors": [
+          "Chain implications",
+          "instantiate a quantifier",
+          "unify variable bindings",
+          "introduce conjunction",
+          "eliminate a disjunct",
+          "propagate equality",
+          "discharge an assumption",
+          "compose proofs"
+        ]
+      },
+      {
+        "family": "Reasoning with defaults",
+        "behaviors": [
+          "Apply a default",
+          "check abnormal conditions",
+          "prefer a more specific rule",
+          "propagate explicit negation",
+          "isolate a contradiction",
+          "check where missing facts may count as false",
+          "handle priority ties",
+          "compare assumption sets"
+        ]
+      },
+      {
+        "family": "Refutation",
+        "behaviors": [
+          "Construct a counterexample",
+          "test necessity",
+          "test sufficiency",
+          "detect an invalid converse",
+          "detect circular support",
+          "find a contradiction under assumptions",
+          "recognize a vacuous proof",
+          "identify an assumption that restores consistency"
+        ]
+      },
+      {
+        "family": "Inverse reasoning",
+        "behaviors": [
+          "Solve for an unknown",
+          "work backward from a goal",
+          "follow an inverse relation",
+          "compute a set complement",
+          "find a path that avoids a constraint",
+          "enumerate feasible solutions",
+          "derive an undo action",
+          "infer possible starting states"
+        ]
+      },
+      {
+        "family": "Search and abstraction",
+        "behaviors": [
+          "Restrict a search domain",
+          "propagate constraints",
+          "prune a dominated branch",
+          "abstract similar states",
+          "specialize a rule to a subtype",
+          "determine whether search was complete",
+          "reuse a subgoal",
+          "choose a variable order"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Quantitative and computational methods",
+    "families": [
+      {
+        "family": "Quantities",
+        "behaviors": [
+          "Normalize units",
+          "check dimensions",
+          "preserve exact fractions",
+          "compare within tolerance",
+          "respect significant digits",
+          "propagate interval error",
+          "apply a scale law",
+          "convert quantities with an offset, such as temperatures"
+        ]
+      },
+      {
+        "family": "Mathematical solving",
+        "behaviors": [
+          "Simplify symbolically",
+          "solve a linear system",
+          "find a numerical root",
+          "bound a numerical error",
+          "integrate a rate",
+          "estimate a derivative",
+          "count combinations",
+          "find an optimum subject to constraints"
+        ]
+      },
+      {
+        "family": "Algorithms",
+        "behaviors": [
+          "Choose an index",
+          "traverse a graph",
+          "enumerate bounded cases",
+          "use dynamic programming",
+          "simulate state evolution",
+          "compress equivalent states",
+          "incrementally maintain a result",
+          "reuse a result under valid revisions"
+        ]
+      },
+      {
+        "family": "Resource trade-offs",
+        "behaviors": [
+          "Estimate work and storage reads",
+          "choose precision",
+          "budget memory",
+          "batch independent work",
+          "check numeric bounds",
+          "verify approximation error",
+          "cope with missing data",
+          "find a streaming computation"
+        ]
+      },
+      {
+        "family": "Execution correctness",
+        "behaviors": [
+          "Bind procedure and input revisions",
+          "detect cycles",
+          "prove a stopping condition",
+          "ensure idempotence",
+          "check reduction order",
+          "isolate computation from effects",
+          "compare with a reference method",
+          "attribute time to operations"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Understanding causes and alternate worlds",
+    "families": [
+      {
+        "family": "Causal structure",
+        "behaviors": [
+          "Propose a mechanism",
+          "identify a common cause",
+          "find a mediator",
+          "recognize collider bias",
+          "detect a selection effect",
+          "explain interacting causes",
+          "identify an enabling condition",
+          "recognize a feedback loop"
+        ]
+      },
+      {
+        "family": "Diagnosis",
+        "behaviors": [
+          "Infer possible causes from symptoms",
+          "rule out incompatible causes",
+          "resolve simultaneous failures",
+          "locate a bottleneck",
+          "recognize an intermittent fault",
+          "construct a discriminating observation",
+          "prioritize a diagnostic measurement",
+          "identify explanations compatible with all current observations"
+        ]
+      },
+      {
+        "family": "Interventions",
+        "behaviors": [
+          "Predict an intentional change",
+          "check its feasibility",
+          "specify what is held fixed",
+          "derive side effects",
+          "anticipate delayed response",
+          "compare interventions",
+          "determine whether a proxy can be changed directly",
+          "reason about a joint intervention"
+        ]
+      },
+      {
+        "family": "Counterfactuals",
+        "behaviors": [
+          "Hold background conditions fixed",
+          "vary an assumption",
+          "reconstruct what would have happened",
+          "test causation by removing a factor",
+          "compare with a named alternative",
+          "recognize multiple sufficient causes",
+          "bound a counterfactual under sparse data",
+          "keep hypothetical updates in scope"
+        ]
+      },
+      {
+        "family": "Explanations",
+        "behaviors": [
+          "Trace a causal chain",
+          "identify a triggering event",
+          "choose an explanation relevant to the question",
+          "compare mechanisms",
+          "answer “why now”",
+          "explain why an event failed to occur",
+          "explain a divergence from the intended outcome",
+          "identify a causal claim that needs better evidence"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Induction, estimation, and prediction",
+    "families": [
+      {
+        "family": "Forecast construction",
+        "behaviors": [
+          "Use a base rate",
+          "condition on current observations",
+          "choose a time horizon",
+          "estimate trend",
+          "account for periodicity",
+          "model a rare event",
+          "forecast under several scenarios",
+          "predict time to completion"
+        ]
+      },
+      {
+        "family": "Uncertainty",
+        "behaviors": [
+          "Carry a point estimate and interval",
+          "track measurement and model uncertainty",
+          "handle dependent inputs",
+          "combine models",
+          "widen an interval under weak evidence",
+          "quantify sensitivity",
+          "identify an unidentifiable parameter",
+          "withhold unsupported precision"
+        ]
+      },
+      {
+        "family": "Estimation",
+        "behaviors": [
+          "Set a comparison population",
+          "account for how data went missing",
+          "detect an outlier",
+          "robustly estimate a typical value",
+          "calibrate an instrument",
+          "estimate from small samples",
+          "pool related groups",
+          "track an error budget"
+        ]
+      },
+      {
+        "family": "Forecast evaluation",
+        "behaviors": [
+          "Compare with a baseline",
+          "measure calibration",
+          "score a probabilistic forecast",
+          "test on future time periods",
+          "detect distribution shift",
+          "count false alarms and misses",
+          "record prediction revisions",
+          "measure uncertainty at different horizons"
+        ]
+      },
+      {
+        "family": "Decisions under uncertainty",
+        "behaviors": [
+          "Estimate expected cost",
+          "account for tail risk",
+          "compute expected regret",
+          "value a new observation",
+          "choose a reversible action",
+          "choose a robust option",
+          "specify a fallback trigger",
+          "preserve the option to act later"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Strategy, decisions, and doing work",
+    "families": [
+      {
+        "family": "Goals and values",
+        "behaviors": [
+          "Infer the desired outcome",
+          "extract hard requirements",
+          "track preferences",
+          "prioritize competing goals",
+          "choose a success metric",
+          "budget resources",
+          "recognize a revised goal",
+          "negotiate a compromise"
+        ]
+      },
+      {
+        "family": "Plans",
+        "behaviors": [
+          "Decompose a goal",
+          "select a method",
+          "identify dependencies",
+          "schedule parallel work",
+          "reason about resource contention",
+          "derive a latest start",
+          "generate a conditional branch",
+          "choose a recovery path"
+        ]
+      },
+      {
+        "family": "Alternatives",
+        "behaviors": [
+          "Compare waiting",
+          "propose a small experiment",
+          "prevent a foreseeable failure",
+          "reframe the goal",
+          "offer partial fulfillment",
+          "substitute an available means",
+          "adjust an allowed constraint",
+          "make a fallback available"
+        ]
+      },
+      {
+        "family": "Monitoring",
+        "behaviors": [
+          "Compare progress with expectations",
+          "detect a timeout",
+          "recheck assumptions during execution",
+          "detect competing work",
+          "replan after a failure",
+          "cancel after a changed intent",
+          "confirm completion independently",
+          "detect unexpected side effects"
+        ]
+      },
+      {
+        "family": "Authority and effects",
+        "behaviors": [
+          "Bind an effect to an object revision",
+          "check delegated authority",
+          "verify preconditions at execution time",
+          "enforce execution scope",
+          "stage a proposed change",
+          "commit an accepted effect",
+          "record a receipt",
+          "resume without repeating a committed effect"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Memory, attention, and continuity",
+    "families": [
+      {
+        "family": "Working memory",
+        "behaviors": [
+          "Keep the current goal active",
+          "retain intermediate bindings",
+          "track salient entities",
+          "maintain active constraints",
+          "group related items",
+          "choose which intermediate results to retain",
+          "restore focus after interruption",
+          "keep a decision open until evidence arrives"
+        ]
+      },
+      {
+        "family": "Episodic memory",
+        "behaviors": [
+          "Recover who participated",
+          "recover where an episode happened",
+          "recover when it happened",
+          "recall event sequence",
+          "recognize a previous attempt",
+          "retrieve reasons for a decision",
+          "match a structurally similar episode",
+          "recognize uncertainty in recall"
+        ]
+      },
+      {
+        "family": "Semantic and procedural memory",
+        "behaviors": [
+          "Retain a general fact",
+          "retrieve a learned procedure",
+          "retrieve its applicability history",
+          "find a previously successful subpath",
+          "remember an exception",
+          "preserve a known failure",
+          "index by context and meaning",
+          "retrieve useful negative results"
+        ]
+      },
+      {
+        "family": "Memory lifetimes",
+        "behaviors": [
+          "Expire session state",
+          "remember an enduring preference",
+          "update outdated memory",
+          "carry context across a handoff",
+          "archive a completed task",
+          "limit recall to the correct context",
+          "recognize conflicting memories",
+          "preserve revisions side by side"
+        ]
+      },
+      {
+        "family": "Continuations",
+        "behaviors": [
+          "Save the current cursor",
+          "restore bindings and dependencies",
+          "branch from a known revision",
+          "compare divergent branches",
+          "abandon superseded work",
+          "recover orphaned progress",
+          "transfer a paused task",
+          "report the remaining obligation"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Learning and discovering",
+    "families": [
+      {
+        "family": "Learning from examples",
+        "behaviors": [
+          "Recognize positive evidence",
+          "learn from a negative example",
+          "extract an invariant",
+          "learn an exception",
+          "correct overgeneralization",
+          "withdraw a defeated generalization",
+          "identify informative missing examples",
+          "learn from a human correction"
+        ]
+      },
+      {
+        "family": "Concept acquisition",
+        "behaviors": [
+          "Form a category",
+          "refine a category boundary",
+          "recognize a prototype",
+          "split a mixed category",
+          "merge equivalent concepts",
+          "define a composite concept",
+          "identify a contextual meaning",
+          "link a new term to known behavior"
+        ]
+      },
+      {
+        "family": "Research and inquiry",
+        "behaviors": [
+          "Generate a question from a gap",
+          "turn a proposed claim into a prediction",
+          "rank candidate observations",
+          "choose a comparison condition",
+          "find a confound to test",
+          "choose a discriminating manipulation",
+          "plan replication",
+          "record the scope of the result"
+        ]
+      },
+      {
+        "family": "Procedure acquisition",
+        "behaviors": [
+          "Extract a reusable sequence",
+          "parameterize by typed inputs",
+          "learn a stopping condition",
+          "recognize when a procedure applies",
+          "acquire a fallback",
+          "compose known operators in a new order",
+          "verify an acquired procedure on new inputs",
+          "retain an explanation of its limits"
+        ]
+      },
+      {
+        "family": "Candidate rules",
+        "behaviors": [
+          "Propose a scoped rule",
+          "merge duplicate proposals",
+          "detect conflict with an admitted rule",
+          "generate exception tests",
+          "record the status of evidence",
+          "restrict an overly broad rule",
+          "promote a validated revision",
+          "withdraw a rule on failed revalidation"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Models, representations, and creativity",
+    "families": [
+      {
+        "family": "System models",
+        "behaviors": [
+          "Choose a system boundary",
+          "identify components",
+          "represent hidden state",
+          "map couplings",
+          "choose a useful level of detail",
+          "derive a coarse abstraction",
+          "align fine and coarse models",
+          "validate a model against behavior"
+        ]
+      },
+      {
+        "family": "Reading artifacts",
+        "behaviors": [
+          "Resolve table headers",
+          "read a chart legend",
+          "interpret diagram connectors",
+          "check a formula against its caption",
+          "follow a revision diff",
+          "reconstruct steps from a manual",
+          "align documents to one entity",
+          "interpret a missing row in context"
+        ]
+      },
+      {
+        "family": "Analogy and transfer",
+        "behaviors": [
+          "Align relational roles",
+          "map a mechanism between domains",
+          "diagnose where a mapping fails",
+          "compare candidate analogies",
+          "transfer a plan under new constraints",
+          "recognize an isomorphic problem",
+          "translate a result across representations",
+          "transfer a lesson to new examples"
+        ]
+      },
+      {
+        "family": "Nested situations",
+        "behaviors": [
+          "Represent fiction",
+          "track who is quoted",
+          "preserve a character’s private knowledge",
+          "evaluate rules inside a game",
+          "hold multiple scenarios open",
+          "track a scenario nested in a story",
+          "answer within a temporary assumption",
+          "return to ordinary scope after simulation"
+        ]
+      },
+      {
+        "family": "Creative generation",
+        "behaviors": [
+          "Generate a new combination",
+          "find an unused affordance",
+          "change the problem representation",
+          "turn a surprise into a question",
+          "combine two methods",
+          "sketch a minimal prototype in thought",
+          "evaluate novelty relative to known examples",
+          "check a novel answer against constraints"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Expression, explanation, and humor",
+    "families": [
+      {
+        "family": "Faithful expression",
+        "behaviors": [
+          "State an assumption",
+          "cite support",
+          "communicate confidence",
+          "name a remaining ambiguity",
+          "explain a revision",
+          "answer with the right precision",
+          "show a dependency",
+          "label estimates and observations in the output"
+        ]
+      },
+      {
+        "family": "Thoughtful response",
+        "behaviors": [
+          "Acknowledge a person’s experience",
+          "represent disagreement fairly",
+          "find a relevant nuance",
+          "respond to reflection",
+          "ask a non-leading question",
+          "choose the level of warmth",
+          "match the reader’s available time",
+          "recognize when a brief answer fits"
+        ]
+      },
+      {
+        "family": "Narrative",
+        "behaviors": [
+          "Choose sequence and pacing",
+          "maintain viewpoint",
+          "preserve character continuity",
+          "plant a setup",
+          "explain a turning point",
+          "span omitted time coherently",
+          "maintain a theme",
+          "adapt detail without changing facts"
+        ]
+      },
+      {
+        "family": "Humor",
+        "behaviors": [
+          "Detect irony",
+          "generate a pun",
+          "make a comic analogy",
+          "recognize setup and payoff",
+          "use a callback",
+          "use playful exaggeration",
+          "judge audience fit",
+          "return to a serious register when appropriate"
+        ]
+      },
+      {
+        "family": "Teaching",
+        "behaviors": [
+          "Adapt to what a learner knows",
+          "explain a step’s prerequisite",
+          "select a worked example",
+          "choose a productive counterexample",
+          "offer a practice variation",
+          "diagnose a misconception",
+          "choose the next concept",
+          "check transfer of learning"
+        ]
+      }
+    ]
+  },
+  {
+    "area": "Thinking about its own reasoning",
+    "families": [
+      {
+        "family": "Strategy selection",
+        "behaviors": [
+          "Recognize a direct lookup",
+          "choose a proof search",
+          "choose a simulation",
+          "switch to a simpler model",
+          "ask a targeted question",
+          "request specialist evaluation",
+          "defer pending evidence",
+          "select a verification method"
+        ]
+      },
+      {
+        "family": "Fault detection",
+        "behaviors": [
+          "Notice a lost constraint",
+          "detect assumption drift",
+          "recognize missing domain knowledge",
+          "detect unsupported premises",
+          "flag ambiguity",
+          "recognize a stalled search",
+          "detect overconfident output",
+          "notice that evidence arrived too late"
+        ]
+      },
+      {
+        "family": "Effort control",
+        "behaviors": [
+          "Choose search depth",
+          "allocate time across hypotheses",
+          "reserve effort for consequential checks",
+          "recognize diminishing returns",
+          "stop under a budget",
+          "return a partial result",
+          "schedule reconsideration",
+          "weigh effort against expected value"
+        ]
+      },
+      {
+        "family": "Self-correction",
+        "behaviors": [
+          "Trace an error to its earliest dependency",
+          "reproduce a failed reasoning episode",
+          "localize a binding mistake",
+          "compare answers across methods",
+          "repair the smallest justified part",
+          "verify downstream consequences",
+          "retain a failed strategy and its conditions",
+          "detect a repeated failure pattern"
+        ]
+      },
+      {
+        "family": "Reflective explanation",
+        "behaviors": [
+          "Describe how a conclusion was obtained",
+          "name an unresolved conflict",
+          "explain why action was deferred",
+          "show what evidence would change a result",
+          "explain method choice",
+          "label measured and estimated ability",
+          "identify an unresolved trade-off",
+          "support a user correction"
+        ]
+      }
+    ]
+  }
+]

@@ -1,5 +1,7 @@
 # PythOS
 
+This research branch includes the [Executable Vault experiments and replay instructions](research/executable-vault/README.md).
+
 PythOS is an x86-64 anti-desktop operating environment. It boots through UEFI
 into PythCore and presents a world a person can author. Typed objects, tasks,
 revisions, and explicit relationships describe the work. The vault holds

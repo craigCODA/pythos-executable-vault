@@ -1,0 +1,10 @@
+{
+  "pickup": "ride-7",
+  "speaker": "dispatch",
+  "recipient": "household",
+  "observed": [
+    ["scheduled_time", "ride-7", "4:30"],
+    ["message_time", "note@2", "ride-7", "dispatch", "household", "4:15"],
+    ["delivery_receipt", "receipt-8", "note@2", "household"]
+  ]
+}

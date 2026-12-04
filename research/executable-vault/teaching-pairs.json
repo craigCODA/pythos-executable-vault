@@ -1,0 +1,152 @@
+[
+  {
+    "id": "M01",
+    "principle": "Recover meaning according to input type",
+    "first": "An exact lookup for `qu0b` stays unresolved when the authored symbol is `quob`.",
+    "paired": "In prose about stirring soup, the sole matching spoon supports `quob` as a provisional interpretation of that mention."
+  },
+  {
+    "id": "M02",
+    "principle": "Bind sense to the occurrence",
+    "first": "“Bank of the river” supports the riverbank sense.",
+    "paired": "Remove “of the river” and keep both viable senses open. A separate conversation about loans supplies context only if it bears on this occurrence."
+  },
+  {
+    "id": "M03",
+    "principle": "Join roles within one event",
+    "first": "“The cup Mira gave to Lee” identifies cup A when its type, giver, and recipient match one event.",
+    "paired": "Remove “to Lee” and keep cups A and C as candidates."
+  },
+  {
+    "id": "M04",
+    "principle": "Anchor time and place independently",
+    "first": "A gesture toward the garden on February 29 resolves “there tomorrow” to the garden on March 1.",
+    "paired": "Remove the gesture and the date still resolves. The destination stays open."
+  },
+  {
+    "id": "M05",
+    "principle": "Compare paraphrases by roles",
+    "first": "Active and passive descriptions with the same giver, cup, and recipient express the same role assignment.",
+    "paired": "Change the giver from Mira to Ari and the interpreted event description changes."
+  },
+  {
+    "id": "M06",
+    "principle": "Resolve the modifier relationship",
+    "first": "A purpose link makes “garden lamp” a lamp intended for a garden.",
+    "paired": "A location link makes the same words refer to a lamp situated in a garden."
+  },
+  {
+    "id": "M07",
+    "principle": "Attach negation to its target",
+    "first": "“Mira said Lee did not leave” attributes a negative claim about leaving to Mira.",
+    "paired": "“Mira did not say Lee left” negates the saying. Lee’s departure remains open."
+  },
+  {
+    "id": "M08",
+    "principle": "Track presuppositions with their source",
+    "first": "“When did Mira stop skating?” carries the premise that she skated earlier.",
+    "paired": "“When did Mira start skating?” carries no such prior-skating premise."
+  },
+  {
+    "id": "E01",
+    "principle": "Keep the origin of a claim",
+    "first": "Mira sees the blue cup and supplies an observation.",
+    "paired": "Mira repeats what Lee told her and supplies a report tracing back to Lee."
+  },
+  {
+    "id": "E02",
+    "principle": "Trace copies to their source",
+    "first": "A second record copied from a scan shares the scan’s evidence origin.",
+    "paired": "A separately acquired scan of the same revision can add independent support."
+  },
+  {
+    "id": "E03",
+    "principle": "Compare when claims actually apply",
+    "first": "Blue applies from 9 to noon and red from 11 to 2. The claims conflict from 11 to noon.",
+    "paired": "Red starts at noon and the claims cover distinct periods. Both records remain available to historical queries."
+  },
+  {
+    "id": "E04",
+    "principle": "Bind evidence to the revision it covers",
+    "first": "Approval expressly given for schedule revision 4 supports revision 4.",
+    "paired": "A correction creates revision 5. Its approval depends on evidence or a rule that covers revision 5."
+  },
+  {
+    "id": "E05",
+    "principle": "Check every required premise",
+    "first": "The sole ledger warrant for `paid` requires a signature. A missing signature leaves payment unresolved.",
+    "paired": "Add the signature and the specified warrant is complete."
+  },
+  {
+    "id": "E06",
+    "principle": "Follow dependencies when evidence is withdrawn",
+    "first": "Withdraw a receipt and an independently supported ledger can still establish payment.",
+    "paired": "If the ledger’s sole basis is that receipt, both support paths fall."
+  },
+  {
+    "id": "E07",
+    "principle": "Apply exceptions to the matching subject",
+    "first": "Covering the path blocks the rain-to-wetness inference and its downstream slipperiness expectation.",
+    "paired": "Covering the bridge leaves the path’s expected wetness and slipperiness supported by the defaults."
+  },
+  {
+    "id": "E08",
+    "principle": "Keep hypothetical consequences in scope",
+    "first": "Assume rain and an open door, and wet shoes follow in the scenario.",
+    "paired": "Remove the open-door assumption and the scenario inherits a closed door. That derivation of wet shoes is blocked."
+  },
+  {
+    "id": "C01",
+    "principle": "Follow the operative request",
+    "first": "“Explain ‘open the case and read the label’” asks for an explanation.",
+    "paired": "A direct open-and-read request identifies two ordered actions, subject to the existing authority for each."
+  },
+  {
+    "id": "C02",
+    "principle": "Attach agreement to the identified proposal",
+    "first": "“I accept the blue layout” settles a uniquely identified outstanding proposal.",
+    "paired": "“I might accept the blue layout” records a tentative stance and leaves the proposal open."
+  },
+  {
+    "id": "C03",
+    "principle": "Restore task constraints after a digression",
+    "first": "“Back to the garden plan” restores the names-and-dates requirement.",
+    "paired": "“Back to the garden plan, and include costs” adds costs to the active request."
+  },
+  {
+    "id": "C04",
+    "principle": "Resolve which thread is being resumed",
+    "first": "“Back to the route” fits both hiking and delivery bookmarks. Ask which one when the answers differ.",
+    "paired": "“Back to the delivery route” selects the delivery checkpoint."
+  },
+  {
+    "id": "C05",
+    "principle": "Recall preferences within their scope",
+    "first": "“For this review, keep summaries brief” applies to that review.",
+    "paired": "“For my reviews from now on” also applies to later reviews in the speaker’s intended role."
+  },
+  {
+    "id": "C06",
+    "principle": "Ask when the missing detail changes the answer",
+    "first": "Morning and afternoon lead to the same complete bus recommendation. Answer directly.",
+    "paired": "Afternoon requires a train and the user needs a single route. Ask when they plan to leave."
+  },
+  {
+    "id": "C07",
+    "principle": "Keep an open question attached to its evidence",
+    "first": "A rumor about the bridge opening date leaves the question open.",
+    "paired": "An applicable governing notice can resolve it for the specified bridge and period."
+  },
+  {
+    "id": "C08",
+    "principle": "Bring up background findings when they matter",
+    "first": "A tentative gate report may affect Saturday shuttle access. Surface it with its uncertainty when asked about access.",
+    "paired": "When asked about seating, answer the seating question and retain the report with the gate inquiry."
+  },
+  {
+    "id": "C09",
+    "principle": "Distinguish illustration from adoption",
+    "first": "“For example, a blue tag could mark crates for run R9” supplies a possibility.",
+    "paired": "“For run R9, adopt a blue tag as the crate-marking requirement” establishes a requirement scoped to R9."
+  }
+]

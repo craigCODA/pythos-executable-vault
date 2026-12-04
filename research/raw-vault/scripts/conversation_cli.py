@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from conversation import ConversationEngine, Reply
+from conversation import ConversationEngine, PickupContext, Reply
 from conversation_store import ConversationStore
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,9 +73,12 @@ def _apply_actions(reply: Reply, store: ConversationStore) -> str:
     return reply.text
 
 
-def run(database: Path, definition_path: Path = DEFAULT_DEFINITION) -> int:
+def run(database: Path, definition_path: Path = DEFAULT_DEFINITION, *, context_path: Path | None = None) -> int:
     definition = json.loads(definition_path.read_text(encoding="utf-8"))
-    engine = ConversationEngine(definition)
+    context = None
+    if context_path is not None:
+        context = PickupContext(json.loads(context_path.read_text(encoding="utf-8")))
+    engine = ConversationEngine(definition, pickup_context=context)
     with ConversationStore(database) as store:
         print("Raw Vault conversation · deterministic · offline · no LLM")
         print(f"History and explicitly requested notes: {store.path}")
@@ -111,8 +114,12 @@ def main() -> int:
                         help="SQLite file for local history and explicitly saved notes")
     parser.add_argument("--definitions", type=Path, default=DEFAULT_DEFINITION,
                         help="local conversation.vault rule/knowledge file")
+    parser.add_argument("--context", type=Path, help="pickup identities and observed message and receipt records")
     args = parser.parse_args()
-    return run(args.db, args.definitions)
+    try:
+        return run(args.db, args.definitions, context_path=args.context)
+    except (OSError, ValueError) as error:
+        parser.exit(1, f"{error}\n")
 
 
 if __name__ == "__main__":

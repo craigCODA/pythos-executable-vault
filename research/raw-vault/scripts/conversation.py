@@ -1,12 +1,14 @@
 """Deterministic Conversation domain built on Raw Vault's declared rule operators."""
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass, field
 import re
 import unicodedata
 from typing import Any, Iterable, Sequence
 
 from arithmetic import EquationError, compile_value
+from commonsense import match_premises
 from vault_execution import number
 from vault_language import speech_act
 
@@ -43,7 +45,7 @@ STATEMENT_ROUTES = {"statement", "profile_statement", "emotion"}
 READ_ONLY_ROUTES = {
     "definition", "question", "why", "why_bare", "calculation", "calculation_words", "opinion",
     "identity", "capabilities", "joke", "memory_recall", "memory_recall_all", "history_recall",
-    "recap", "self_checkin", "context_recall",
+    "recap", "self_checkin", "context_recall", "communicated_time",
 }
 NUMERIC_EXPRESSION = re.compile(r"[0-9 .()+*/^-]+")
 
@@ -233,13 +235,43 @@ def _parse_formula(memory: Memory) -> _Formula | None:
     return _Formula(memory, match["name"].strip(), " ".join(expression), variables)
 
 
+class PickupContext:
+    """Ground the speaker, addressee and pickup in a supplied snapshot."""
+
+    def __init__(self, snapshot):
+        if not isinstance(snapshot, dict):
+            raise ValueError("The pickup context must be an object.")
+        self.bindings = {}
+        for role in ("pickup", "speaker", "recipient"):
+            value = snapshot.get(role)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"The pickup context needs a {role} identity.")
+            self.bindings["$" + role] = value
+        self.facts = defaultdict(list)
+        arities = {"scheduled_time": 2, "message_time": 5, "delivery_receipt": 3}
+        observations = snapshot.get("observed")
+        if not isinstance(observations, list):
+            raise ValueError("The pickup context needs a list of observations.")
+        for fact in observations:
+            if (not isinstance(fact, list) or not fact
+                    or not all(isinstance(v, str) and v.strip() for v in fact)
+                    or arities.get(fact[0]) != len(fact) - 1):
+                raise ValueError(f"Invalid pickup observation: {fact!r}")
+            self.facts[fact[0]].append(fact)
+
+    def times(self, premises):
+        matches = match_premises(premises, self.facts, self.bindings, [])
+        return sorted({bindings["$time"] for bindings, _ in matches})
+
+
 class ConversationEngine:
     """Interpret and answer through declared patterns and bounded, explicit procedures."""
 
-    def __init__(self, definition: dict[str, Any]):
+    def __init__(self, definition: dict[str, Any], *, pickup_context: PickupContext | None = None):
         if definition.get("format") != "raw-vault-conversation/1":
             raise ValueError("Unsupported conversation definition format.")
         self.definition = definition
+        self.pickup_context = pickup_context
         self.patterns = definition["patterns"]
         self._compile_patterns()
         self.knowledge = {self._key(key): value for key, value in definition.get("knowledge", {}).items()}
@@ -640,6 +672,16 @@ class ConversationEngine:
                   history: Sequence[Turn], memories: Sequence[Memory]) -> Reply:
         clean_subject = _clean(subject)
         casual = _normalize(text).casefold()
+
+        if route == "communicated_time":
+            if self.pickup_context is None:
+                return Reply("Unknown. Which pickup, sender, and recipient are we asking about?")
+            times = self.pickup_context.times(self.definition["communicated_time_premises"])
+            if not times:
+                return Reply("Unknown. I have no matching delivery receipt for a message giving a pickup time.")
+            if len(times) == 1:
+                return Reply(f"The delivered message gives {times[0]}.")
+            return Reply("Delivered messages give multiple pickup times: " + ", ".join(times) + ".")
 
         if route == "greeting":
             if state.topic:

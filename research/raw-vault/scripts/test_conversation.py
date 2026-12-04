@@ -1,4 +1,5 @@
 import json
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -203,7 +204,7 @@ class ConversationStoreTests(unittest.TestCase):
 
     def test_migrates_older_memory_table(self):
         old_path = Path(self.temp.name) / "older.sqlite3"
-        with sqlite3.connect(old_path) as db:
+        with closing(sqlite3.connect(old_path)) as db, db:
             db.execute("CREATE TABLE memories (id INTEGER PRIMARY KEY, content TEXT NOT NULL, created_at TEXT NOT NULL)")
             db.execute("INSERT INTO memories(content, created_at) VALUES ('old note', 'then')")
         with ConversationStore(old_path) as migrated:

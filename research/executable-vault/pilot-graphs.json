@@ -1,0 +1,108 @@
+[
+  {
+    "id": "I1",
+    "nodes": [
+      "S schedule",
+      "P message",
+      "A person"
+    ],
+    "edges": [
+      "P addressed_to A"
+    ],
+    "facts": [
+      "S scheduled_time 15:00",
+      "P message_time 14:40",
+      "P status draft"
+    ],
+    "answer": "unknown"
+  },
+  {
+    "id": "I2",
+    "nodes": [
+      "S schedule",
+      "P message",
+      "A person"
+    ],
+    "edges": [
+      "P addressed_to A"
+    ],
+    "facts": [
+      "S scheduled_time 15:00",
+      "P message_time 14:40",
+      "P status delivered"
+    ],
+    "answer": "14:40"
+  },
+  {
+    "id": "R1",
+    "nodes": [
+      "V8 revision",
+      "V7 revision",
+      "Q inspection"
+    ],
+    "edges": [
+      "V8 succeeds V7",
+      "Q inspects V7"
+    ],
+    "facts": [
+      "Q result pass"
+    ],
+    "answer": "unknown"
+  },
+  {
+    "id": "R2",
+    "nodes": [
+      "V8 revision",
+      "V7 revision",
+      "Q inspection"
+    ],
+    "edges": [
+      "V8 succeeds V7",
+      "Q inspects V8"
+    ],
+    "facts": [
+      "Q result pass"
+    ],
+    "answer": "supported"
+  },
+  {
+    "id": "O1",
+    "nodes": [
+      "H check",
+      "L check",
+      "J check",
+      "X origin",
+      "Y origin",
+      "Z origin"
+    ],
+    "edges": [
+      "H eligible X",
+      "H eligible Y",
+      "H eligible Z",
+      "L eligible X",
+      "J eligible Y"
+    ],
+    "facts": [],
+    "answer": "yes"
+  },
+  {
+    "id": "O2",
+    "nodes": [
+      "H check",
+      "L check",
+      "J check",
+      "X origin",
+      "Y origin",
+      "Z origin"
+    ],
+    "edges": [
+      "H eligible X",
+      "H eligible Y",
+      "H eligible Z",
+      "L eligible X",
+      "J eligible X"
+    ],
+    "facts": [],
+    "answer": "no"
+  }
+]
