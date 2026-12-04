@@ -1,0 +1,21 @@
+{
+  "operation": 55,
+  "input": {
+    "state": {"x": 0, "last_event_id": ""},
+    "entry": "receive",
+    "max_steps": 2,
+    "links": {
+      "receive": {
+        "when": {"all": [
+          {"path": "event.kind", "value": "system"},
+          {"path": "event.id", "op": "ne", "value": {"$": "state.last_event_id"}}
+        ]},
+        "operation": 59,
+        "input": {"state": {"$": "state"}, "values": {"step": 1}},
+        "write": {"x": {"$": "result.value"}, "last_event_id": {"$": "event.id"},
+                  "last_event": {"$": "event"}},
+        "next": "receive"
+      }
+    }
+  }
+}

@@ -13,6 +13,8 @@ py -3 -B scripts/vocabulary_links.py links '[[hello]]'
 py -3 -B scripts/response_links.py respond '[[hello]]'
 ```
 
+The [pulse runner](Pulse.md) queues events and resumes bounded work from a saved continuation.
+
 ## Offline conversation system
 
 Start an interactive, deterministic conversation from the repository root:

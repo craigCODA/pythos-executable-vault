@@ -41,8 +41,8 @@ CREATE = (
 )
 
 
-def packed(value):
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+def packed(value, *, sort_keys=False):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False, sort_keys=sort_keys)
 
 
 @cache
@@ -80,9 +80,10 @@ def matches_expected(output, expected):
 
 
 class Vault:
-    def __init__(self, db, root):
+    def __init__(self, db, root, *, pinned_assets=None):
         self.db = db
         self.root = Path(root).resolve()
+        self.pinned_assets = pinned_assets
         self.trace = []
         self.operations_run = 0
         self.bytes_read = 0
@@ -141,8 +142,14 @@ class Vault:
             steps.append(hop | {"result": self.run(hop["operation"], arguments)})
         return {"status": "completed", "address": chain["address"], "steps": steps}
 
+    def resolve_asset(self, directory, relative):
+        path = asset_path(directory, relative)
+        if self.pinned_assets is not None and path not in self.pinned_assets:
+            raise ValueError(f"Asset {relative!r} is outside the saved Vault version. Embed its input data in the program or event.")
+        return path
+
     def read_asset(self, relative):
-        payload = asset_path(self.root, relative).read_bytes()
+        payload = self.resolve_asset(self.root, relative).read_bytes()
         self.bytes_read += len(payload)
         return payload
 
@@ -161,7 +168,7 @@ class Vault:
         if "value" in spec:
             return spec["value"]
         if "scalar" in spec:
-            path = self.root / "raw" / "values.bin"
+            path = self.resolve_asset(self.root, "raw/values.bin")
             value = read_scalar(path, spec["scalar"])
             width = 4 if value["type"] == "float32" else 2
             if value["type"] == "decimal":

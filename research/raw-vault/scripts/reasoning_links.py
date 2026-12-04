@@ -21,13 +21,13 @@ BASE_FAMILIES = ("rhetoric", "logic", "argument")
 FAMILIES = (*BASE_FAMILIES, "commonsense")
 
 
-def load_rules(path):
+def load_rules(path, resolve_asset=asset_path):
     path = Path(path).resolve()
     rules = json.loads(path.read_text(encoding="utf-8"))
     if rules["format"] != "vault-reasoning/1" or not rules["relations"]:
         raise ValueError("Expected a reasoning data file with relation definitions.")
     if "commonsense" in rules:
-        common_path = asset_path(path.parent, rules["commonsense"])
+        common_path = resolve_asset(path.parent, rules["commonsense"])
         common = json.loads(common_path.read_text(encoding="utf-8"))
         if common["format"] != "vault-commonsense/1" or rules["relations"].keys() & common["relations"].keys():
             raise ValueError("Expected a common-sense data file with distinct relation names.")

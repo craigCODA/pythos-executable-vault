@@ -7,7 +7,6 @@ from time import perf_counter_ns
 from commonsense import evaluate_situation
 from reasoning_links import load_rules
 from vault_execution import substitute, transition_key
-from vault_identity import asset_path
 
 
 def canonical(value):
@@ -209,7 +208,7 @@ def new_word_existing_operation(args, parameters, context):
 
 
 def one_changed_variable(args, parameters, context):
-    rules = load_rules(asset_path(context.root, parameters["rules"]))
+    rules = load_rules(context.resolve_asset(context.root, parameters["rules"]), context.resolve_asset)
     situation = args["situation"]
     if isinstance(situation, str):
         situation = json.loads(context.read_asset(situation))

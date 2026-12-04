@@ -1,0 +1,18 @@
+{
+  "operation": 55,
+  "input": {
+    "state": {"x": 0},
+    "entry": "add",
+    "max_steps": 2,
+    "event": {"kind": "task", "step": 1},
+    "links": {
+      "add": {
+        "operation": 59,
+        "input": {"state": {"$": "state"}, "values": {"step": {"$": "event.step"}}},
+        "write": {"x": {"$": "result.value"}},
+        "next": "add"
+      }
+    },
+    "c": {"path": "state.x", "value": 11}
+  }
+}
