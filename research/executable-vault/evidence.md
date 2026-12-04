@@ -26,3 +26,7 @@ The clone holds its own Git LFS objects. The working files matched these origina
 - Replayed all six original pilot graphs against their recorded labels. This is a small fixed set. Generalization over the other survey families still needs held-out evaluation.
 
 The first stopping point is a host-side evidence-binding proof. Native PythOS admission, QEMU execution of this new rule, physical hardware behavior, and comparative performance remain unmeasured for this branch.
+
+## GitHub publication
+
+The private [research repository](https://github.com/craigCODA/pythos-executable-vault) received the [tested source commit](https://github.com/craigCODA/pythos-executable-vault/commit/e27e17556996b41dd0f38a0aa79aab46cbb3bf89) on its default branch, `research/executable-vault`. GitHub accepted both LFS objects listed above. A second check against their exact object IDs completed successfully with no additional data transfer.
